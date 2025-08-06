@@ -27,10 +27,9 @@ import (
 // Server describes a connection to Postgres.
 // Also it contains metrics map and query overrides.
 type Server struct {
-	db          *sql.DB
-	labels      prometheus.Labels
-	master      bool
-	runonserver string
+	db     *sql.DB
+	labels prometheus.Labels
+	master bool
 
 	// Last version used to calculate metric map. If mismatch on scrape,
 	// then maps are recalculated.

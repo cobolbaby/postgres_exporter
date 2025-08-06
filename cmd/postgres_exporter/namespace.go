@@ -19,7 +19,6 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/blang/semver"
 	"github.com/go-kit/log/level"
 	"github.com/lib/pq"
 	"github.com/prometheus/client_golang/prometheus"
@@ -197,15 +196,15 @@ func queryNamespaceMappings(ch chan<- prometheus.Metric, server *Server) map[str
 			continue
 		}
 
-		// check if the query is to be run on specific database server version range or not
-		if len(server.runonserver) > 0 {
-			serVersion, _ := semver.Parse(server.lastMapVersion.String())
-			runServerRange, _ := semver.ParseRange(server.runonserver)
-			if !runServerRange(serVersion) {
-				level.Debug(logger).Log("msg", "Query skipped for this database version", "version", server.lastMapVersion.String(), "target_version", server.runonserver)
-				continue
-			}
-		}
+		// TODO:check if the query is to be run on specific database server version range or not
+		// if len(mapping.runonserver) > 0 {
+		// 	serVersion, _ := semver.Parse(server.lastMapVersion.String())
+		// 	runServerRange, _ := semver.ParseRange(mapping.runonserver)
+		// 	if !runServerRange(serVersion) {
+		// 		logger.Debug("Query skipped for this database version", "version", server.lastMapVersion.String(), "target_version", mapping.runonserver)
+		// 		continue
+		// 	}
+		// }
 
 		scrapeMetric := false
 		// Check if the metric is cached
